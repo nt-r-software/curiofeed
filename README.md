@@ -121,3 +121,7 @@ To reset all Compose data, including n8n:
 ```bash
 docker compose --profile n8n down -v
 ```
+
+## License
+
+[MIT](LICENSE)
