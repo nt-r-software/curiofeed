@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}How it works{% endblock %}
+{% block main %}
+<h1>How it works / Design decisions</h1>
+
+<h2>Data flow</h2>
+<ol class="flow">
+  <li><strong>Sources</strong>Fixture XML (RSS, Atom) or JSON items</li>
+  <li><strong>Adapters</strong>Demo screen / startup seed: <code>feeds.parse_feed</code><br>n8n: GET fixture → XML → map → POST <code>/api/ingest</code></li>
+  <li><strong>Validation</strong><code>ItemIn</code>: size limits, safe URL, tag format</li>
+  <li><strong>Ingest</strong><code>ingest_item</code>: canonical URL, insert once, suggest tags</li>
+  <li><strong>SQLite</strong><code>items</code> + <code>item_tags</code></li>
+  <li><strong>You</strong>Search, filter, accept tags, save, annotate</li>
+</ol>
+<p class="muted">The optional summarizer runs only when you press its button, after an item is stored.</p>
+
+<h2>The idempotent core (live source)</h2>
+<pre><code>{{ snippet }}</code></pre>
+
+<h2>Choices and trade-offs</h2>
+<div class="grid">
+  <article class="card"><h3>Python + FastAPI</h3><p>Typed validation at the edge and a small codebase. Rejected: <b>Django</b> (auth, ORM and admin are unused here), <b>Node</b> (no clear gain; Python has a strong path to text processing), a <b>single-page app</b> (a build chain and client state for a few forms). Cost: server-rendered pages reload on every action.</p></article>
+  <article class="card"><h3>SQLite</h3><p>One file, no server, a real UNIQUE constraint for deduplication. Rejected: <b>PostgreSQL</b> (operations cost for one user), <b>JSON files</b> (no constraints or transactions), <b>a search engine</b>. Cost: one writer at a time; search is a substring scan without ranking or accent folding (FTS5 is the next step).</p></article>
+  <article class="card"><h3>n8n</h3><p>Scheduling and source wiring stay visible and editable, outside the app. Rejected: <b>cron scripts</b> (fewer moving parts, no visual runs or retries), <b>Airflow</b> (heavy for one flow), <b>a built-in fetcher</b> (would give the app outbound access and SSRF exposure). Cost: a second service; its mapping step duplicates part of the parser.</p></article>
+  <article class="card"><h3>Keyword suggestions</h3><p>Deterministic, explainable and free. Rejected: <b>automatic classification</b> (the tool must not decide for the reader) and <b>a hosted LLM</b> (keys, cost, data leaving the machine). Cost: English keywords miss synonyms.</p></article>
+  <article class="card"><h3>Canonical URL as identity</h3><p>Rejected: <b>title or content hashes</b> (break on edits) and <b>feed GUIDs</b> (differ between sources). Cost: the same article under two different URLs is stored twice.</p></article>
+</div>
+
+<h2>Safety</h2>
+<ul>
+  <li>Output is auto-escaped; feed HTML is reduced to text; the CSP allows no scripts.</li>
+  <li>Item URLs are never fetched. Non-web schemes, credentials and non-public hosts are refused. DNS is not resolved.</li>
+  <li>XML with a DTD is refused. Bodies and feeds are size-limited.</li>
+  <li>No login: keep it bound to localhost. Host and Origin checks block browser-based cross-site writes, not other local programs.</li>
+</ul>
+
+<h2>Failure modes</h2>
+<div class="scroll"><table>
+  <tr><th>Failure</th><th>Behaviour</th></tr>
+  <tr><td>Retry or repeated workflow run</td><td>Reported as duplicate; nothing changes</td></tr>
+  <tr><td>One invalid item in an API batch</td><td>HTTP 422; the whole batch is rejected</td></tr>
+  <tr><td>One invalid entry in a fixture feed</td><td>Counted as rejected; the rest import</td></tr>
+  <tr><td>Publisher corrects an article</td><td>Ignored: stored items are never updated</td></tr>
+  <tr><td>Local model down</td><td>Message on the item page; data untouched</td></tr>
+  <tr><td>App down during an n8n run</td><td>The run fails; run it again safely</td></tr>
+  <tr><td>Disk lost</td><td>Data lost: there is no backup in 0.1</td></tr>
+</table></div>
+
+<h2>Possible evolution to AWS (not built)</h2>
+<ol>
+  <li>Container on ECS Fargate behind an ALB with authentication (Cognito), described in Terraform.</li>
+  <li>SQLite → RDS PostgreSQL once there is more than one instance or user.</li>
+  <li>Ingest through SQS with a dead-letter queue; schedules with EventBridge in place of, or calling, n8n.</li>
+  <li>Secrets in Secrets Manager, logs and alarms in CloudWatch, Terraform state in S3 with locking.</li>
+  <li>Any server-side feed fetcher runs isolated, with resolved-address checks and an egress allow-list.</li>
+</ol>
+<p class="muted">Each step adds cost and operations; none is needed for a local, single-reader tool.</p>
+{% endblock %}

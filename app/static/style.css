@@ -1,0 +1,25 @@
+:root { --bg:#f6f5f1; --card:#fff; --ink:#1d2430; --muted:#5d6675; --line:#dedcd4; --accent:#3346a8; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, sans-serif; }
+header, main, footer { max-width:1040px; margin:0 auto; padding:16px 20px; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); }
+header a { text-decoration:none; } nav { display:flex; gap:18px; } .brand { font-weight:700; font-size:1.2rem; }
+a { color:var(--accent); } h1 { line-height:1.2; } h2 { font-size:1.1rem; margin:.4em 0; }
+.muted, footer { color:var(--muted); font-size:.87rem; overflow-wrap:anywhere; }
+.grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(min(300px,100%), 1fr)); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 14px; }
+.grid .card { margin:0; }
+.row, .search, .filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px; }
+input, textarea, button { font:inherit; padding:8px 11px; border:1px solid var(--line); border-radius:8px; background:#fff; color:inherit; }
+.search input[type=search] { flex:1; min-width:180px; } textarea { width:100%; margin-bottom:8px; }
+button { cursor:pointer; } button.on, .chip.on { background:var(--accent); color:#fff; }
+.chip, .tag { display:inline-block; border:1px solid var(--line); border-radius:99px; padding:2px 11px; font-size:.85rem; text-decoration:none; background:#fff; }
+.tag { background:#e9ebf8; } .tag.suggested { background:#fff; border-style:dashed; color:var(--muted); }
+.label { display:inline-block; background:#fff1c2; border-radius:6px; padding:2px 8px; font-weight:600; font-size:.85rem; }
+pre { background:#1d2430; color:#eef1f6; padding:14px; border-radius:10px; overflow-x:auto; font-size:.82rem; }
+.flow { list-style:none; padding:0; }
+.flow li { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-bottom:28px; position:relative; }
+.flow li strong { display:block; }
+.flow li:not(:last-child)::after { content:"↓"; position:absolute; left:50%; bottom:-27px; color:var(--accent); font-size:1.2rem; }
+.scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; background:var(--card); }
+th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }

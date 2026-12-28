@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block main %}
+<article class="card">
+  <p class="muted">{{ item.source }}{% if item.published_at %} · {{ item.published_at[:10] }}{% endif %}</p>
+  <h1>{{ item.title }}</h1>
+  <p>{{ item.summary }}</p>
+  <p><a href="{{ item.url }}" rel="noopener noreferrer" target="_blank">Open original</a> <span class="muted">{{ item.url }}</span></p>
+</article>
+
+<section class="card">
+  <h2>Keep it?</h2>
+  <form class="row" method="post" action="/items/{{ item.id }}/status">
+    {% for s in statuses %}<button name="status" value="{{ s }}" class="{{ 'on' if item.status == s }}">{{ s }}</button>{% endfor %}
+  </form>
+</section>
+
+<section class="card">
+  <h2>Tags</h2>
+  {% for t in tags %}
+  <form class="row" method="post" action="/items/{{ item.id }}/tags">
+    <input type="hidden" name="tag" value="{{ t.tag }}">
+    <span class="tag {{ 'suggested' if not t.confirmed }}">{{ t.tag }}</span>
+    {% if not t.confirmed %}<button name="action" value="add">Accept</button>{% endif %}
+    <button name="action" value="remove">Remove</button>
+  </form>
+  {% endfor %}
+  <form class="row" method="post" action="/items/{{ item.id }}/tags">
+    <input name="tag" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9 \-]*" placeholder="new tag" aria-label="New tag">
+    <button name="action" value="add">Add tag</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Your note</h2>
+  <form method="post" action="/items/{{ item.id }}/note">
+    <textarea name="note" rows="4" maxlength="5000" aria-label="Note">{{ item.note }}</textarea>
+    <button>Save note</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Summary</h2>
+  {% if item.generated_summary %}
+    <p class="label">{{ item.generated_by }}</p>
+    <p>{{ item.generated_summary }}</p>
+  {% endif %}
+  {% if error %}<p role="alert">No summary was produced. Check the local model server.</p>{% endif %}
+  {% if summarizer == 'off' %}
+    <p class="muted">Summaries are disabled. Set CURIOFEED_SUMMARIZER to <code>demo</code> or <code>local</code>.</p>
+  {% else %}
+    <form method="post" action="/items/{{ item.id }}/summary">
+      <button>Generate summary ({{ 'demo, not AI' if summarizer == 'demo' else 'local model' }})</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Demo{% endblock %}
+{% block main %}
+<h1>Demo</h1>
+<p>Import a bundled, fictional feed. Nothing is fetched from the internet. Importing the same feed twice reports duplicates and changes nothing.</p>
+{% if result %}
+<p class="card" role="status"><strong>{{ result.name }}</strong>: {{ result.created }} created, {{ result.duplicates }} duplicates, {{ result.rejected }} rejected.</p>
+{% endif %}
+{% for name, kind in fixtures.items() %}
+<form class="card row" method="post" action="/demo/import">
+  <span><strong>{{ name }}</strong> <span class="muted">{{ kind }}</span></span>
+  <a href="/fixtures/{{ name }}">View XML</a>
+  <button name="name" value="{{ name }}">Import</button>
+</form>
+{% endfor %}
+<section class="card">
+  <h2>Try the loop</h2>
+  <ol>
+    <li>Import a feed, then import it again.</li>
+    <li>Open the <a href="/">library</a>, search and filter by tag.</li>
+    <li>Accept or remove a suggested tag, add a note, save the item.</li>
+    <li>Re-import: your decisions are still there.</li>
+  </ol>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Imaginary Ideas Weekly</title>
+  <id>tag:articles.example.net,2026:feed</id>
+  <updated>2026-12-12T10:00:00Z</updated>
+  <author><name>Fictional Editors</name></author>
+  <entry>
+    <title>In praise of boring databases</title>
+    <id>tag:articles.example.net,2026:boring-databases</id>
+    <link rel="alternate" href="https://articles.example.net/boring-databases?utm_source=feed"/>
+    <published>2026-12-12T10:00:00Z</published>
+    <updated>2026-12-12T10:00:00Z</updated>
+    <summary>An invented essay on why a single-file database is often enough. It discusses backups, constraints and when to move to a server.</summary>
+    <category term="essay"/>
+  </entry>
+  <entry>
+    <title>A library that lends questions</title>
+    <id>tag:articles.example.net,2026:library-of-questions</id>
+    <link rel="alternate" href="https://articles.example.net/library-of-questions?utm_source=feed"/>
+    <published>2026-12-07T15:45:00Z</published>
+    <updated>2026-12-07T15:45:00Z</updated>
+    <summary>A fictional community library invites visitors to borrow open questions instead of books. Teachers report livelier education workshops.</summary>
+    <category term="ideas"/>
+  </entry>
+  <entry>
+    <title>Repair cafés for solar lamps</title>
+    <id>tag:articles.example.net,2026:solar-repair-cafes</id>
+    <link rel="alternate" href="https://articles.example.net/solar-repair-cafes?utm_source=feed"/>
+    <published>2026-11-28T11:20:00Z</published>
+    <updated>2026-11-28T11:20:00Z</updated>
+    <summary>Volunteers in this imaginary story keep solar lamps working longer. Fewer replacements mean lower emissions.</summary>
+    <category term="essay"/>
+  </entry>
+</feed>

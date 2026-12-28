@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Fictional Research Digest</title>
+    <link>https://research.example.org/</link>
+    <description>Invented data for CurioFeed demos</description>
+    <item>
+      <title>Tiny language models for field notes</title>
+      <link>https://research.example.org/papers/tiny-models-field-notes</link>
+      <description>A fictional study compares compact language models for tagging handwritten field notes. Results suggest that small models help when a person reviews every label.</description>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
+      <category>research</category>
+    </item>
+    <item>
+      <title>Urban shade and summer heat: a street-level survey</title>
+      <link>https://research.example.org/papers/urban-shade-heat</link>
+      <description>Researchers in an invented city measured how tree cover changes pavement temperature. The community data also informs local climate policy.</description>
+      <pubDate>Wed, 09 Dec 2026 12:30:00 GMT</pubDate>
+      <category>field study</category>
+    </item>
+    <item>
+      <title>Short naps and next-day recall</title>
+      <link>https://research.example.org/papers/sleep-and-recall</link>
+      <description>A made-up clinical pilot reports on sleep and memory in 24 volunteers. The authors warn that the sample is too small for health advice.</description>
+      <pubDate>Fri, 04 Dec 2026 08:15:00 GMT</pubDate>
+      <category>research</category>
+    </item>
+    <item>
+      <title>A quiet telescope on the lunar far side</title>
+      <link>https://research.example.org/papers/quiet-telescope</link>
+      <description>This imagined proposal describes a radio telescope shielded from Earth. It outlines power, orbit relays and maintenance limits.</description>
+      <pubDate>Tue, 01 Dec 2026 17:00:00 GMT</pubDate>
+      <category>proposal</category>
+    </item>
+  </channel>
+</rss>

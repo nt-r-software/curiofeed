@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Reading desk{% endblock %} · CurioFeed</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">CurioFeed</a>
+    <nav>
+      <a href="/">Library</a>
+      <a href="/demo">Demo</a>
+      <a href="/how-it-works">How it works</a>
+    </nav>
+  </header>
+  <main>{% block main %}{% endblock %}</main>
+  <footer>All bundled articles are fictional demo data.</footer>
+</body>
+</html>

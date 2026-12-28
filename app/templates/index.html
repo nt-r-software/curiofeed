@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Library</h1>
+<form class="search" method="get" action="/">
+  <input type="search" name="q" value="{{ q }}" maxlength="200" placeholder="Search titles, summaries, notes" aria-label="Search">
+  <input type="hidden" name="tag" value="{{ tag }}">
+  <input type="hidden" name="status" value="{{ status }}">
+  <button>Search</button>
+</form>
+<div class="filters">
+  <a class="chip {{ 'on' if not status }}" href="{{ link(status='') }}">active</a>
+  {% for s in statuses %}<a class="chip {{ 'on' if status == s }}" href="{{ link(status=s) }}">{{ s }}</a>{% endfor %}
+</div>
+<div class="filters">
+  <a class="chip {{ 'on' if not tag }}" href="{{ link(tag='') }}">all tags</a>
+  {% for t in all_tags %}<a class="chip {{ 'on' if tag == t.tag }}" href="{{ link(tag=t.tag) }}">{{ t.tag }} <small>{{ t.n }}</small></a>{% endfor %}
+</div>
+<p class="muted">{{ items|length }} item(s)</p>
+<div class="grid">
+  {% for item in items %}
+  <article class="card">
+    <p class="muted">{{ item.source }}{% if item.published_at %} · {{ item.published_at[:10] }}{% endif %} · {{ item.status }}</p>
+    <h2><a href="/items/{{ item.id }}">{{ item.title }}</a></h2>
+    <p>{{ item.summary|truncate(180) }}</p>
+    <p>{% for t in tags[item.id] %}<span class="tag {{ 'suggested' if not t.confirmed }}">{{ t.tag }}{{ '?' if not t.confirmed }}</span> {% endfor %}</p>
+  </article>
+  {% else %}
+  <p>Nothing matches. Clear the filters or import a fixture from the Demo screen.</p>
+  {% endfor %}
+</div>
+<p class="muted">Tags ending in “?” are suggestions waiting for your decision.</p>
+{% endblock %}
