@@ -125,3 +125,9 @@ def test_workflow_is_wired_to_the_ingest_api():
     for source, outputs in workflow["connections"].items():
         assert {source, outputs["main"][0][0]["node"]} <= names
     assert any(n["parameters"].get("url", "").endswith("/api/ingest") for n in workflow["nodes"])
+
+
+def test_demo_and_design_screens_show_decisions(client):
+    demo, design = client.get("/demo").text, client.get("/how-it-works").text
+    assert "Why it is built this way" in demo and 'href="/how-it-works"' in demo
+    assert "PostgreSQL" in demo and "Rejected:" in design

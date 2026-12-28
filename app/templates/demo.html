@@ -22,4 +22,13 @@
     <li>Re-import: your decisions are still there.</li>
   </ol>
 </section>
+<section class="card">
+  <h2>Why it is built this way</h2>
+  <ul>
+    <li><strong>SQLite</strong> over PostgreSQL or JSON files: one file with real constraints, one writer at a time.</li>
+    <li><strong>n8n</strong> over cron or a built-in fetcher: visible runs and no outbound access from the app, at the cost of a second service.</li>
+    <li><strong>Keyword suggestions</strong> over automatic or hosted-LLM classification: you decide, but synonyms are missed.</li>
+  </ul>
+  <p><a href="/how-it-works">All design decisions and alternatives</a></p>
+</section>
 {% endblock %}
